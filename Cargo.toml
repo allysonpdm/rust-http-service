@@ -1,0 +1,21 @@
+[package]
+name = "http_service"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+reqwest = { version = "0.11", features = ["json", "blocking", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.2", features = ["derive"] }
+url = "2.4"
+moka = { version = "0.11", features = ["future"] }
+thiserror = "1.0"
+async-trait = "0.1"
+rand = "0.8"
+
+# Async DB + runtime
+tokio = { version = "1.34", features = ["macros", "rt-multi-thread", "time"] }
+sqlx = { version = "0.8.6", features = ["runtime-tokio-native-tls", "postgres", "mysql", "sqlite", "any", "macros"] }
+
